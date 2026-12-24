@@ -9,7 +9,7 @@ export class Library {
   constructor(store) {
     this.store = store;
     this.games = [];
-    this.startWait = 4000;
+    this.startWait = 3000;
     this.mcp = window.claude?.use ? window.claude.use("mcp").catch(() => null) : Promise.resolve(null);
   }
   /** Di chi sono le partite: { platform, username, count }, oppure null finché non lo dice. */
@@ -38,18 +38,18 @@ export class Library {
 
   async call(tool, input = {}, signal) {
     const mcp = await this.mcp;
-    if (!mcp) throw Object.assign(new Error("Per importare serve una copia tua di questa pagina: scegli Duplica dal menu del titolo, poi apri la copia nell'app Claude del computer dove c'è LolloChess."), { code: "no_host" });
+    if (!mcp) throw Object.assign(new Error("Per importare serve una copia tua, installata come app: dal menu del titolo scegli Duplica, poi nella copia Installa come app."), { code: "no_host" });
     const ask = async () => {
       const result = await mcp.callTool(HOST, tool, input, { cache: false, signal });
       return result.structuredContent ?? result.payload;
     };
     try {
-      for (let left = 3; ; left--) {
+      for (let left = 2; ; left--) {
         try { return await ask(); } catch (error) {
           // Appena aperta l'app, LolloChess può essere ancora in avvio: la chiamata non è partita, si può ripetere.
           const starting = error.code === "server_not_connected" && tool !== "analyze_position";
           // Per il resto si ripetono solo le letture, una volta e solo se l'app dice che ha senso.
-          const again = error.retryable && tool !== "import_games" && left === 3;
+          const again = error.retryable && tool !== "import_games" && left === 2;
           if (!left || !(starting || again)) throw error;
           await wait(starting ? this.startWait : error.retryAfterMs ?? 1500);
         }
@@ -57,7 +57,7 @@ export class Library {
     } catch (error) {
       if (error.code === "cancelled" && signal?.aborted) throw new DOMException("", "AbortError");
       const texts = {
-        server_not_connected: "Non trovo LolloChess: apri questa pagina nell'app Claude del computer e controlla che l'estensione LolloChess sia attiva.",
+        server_not_connected: "Da qui non raggiungo LolloChess. In Claude Desktop scegli Installa come app dal menu del titolo e apri la pagina da lì. Se è già installata, controlla che Claude sia aperto e l'estensione LolloChess attiva.",
         cancelled: "Importazione non autorizzata: premi di nuovo e accetta la richiesta dell'app.",
         not_in_manifest: "La pagina non ha il permesso di usare LolloChess: ricaricala e accetta la richiesta.",
         not_granted: "La pagina non ha il permesso di usare LolloChess: ricaricala e accetta la richiesta.",
