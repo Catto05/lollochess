@@ -9,6 +9,7 @@ export class Library {
   constructor(store) {
     this.store = store;
     this.games = [];
+    this.startWait = 4000;
     this.mcp = window.claude?.use ? window.claude.use("mcp").catch(() => null) : Promise.resolve(null);
   }
   /** Di chi sono le partite: { platform, username, count }, oppure null finché non lo dice. */
@@ -43,11 +44,15 @@ export class Library {
       return result.structuredContent ?? result.payload;
     };
     try {
-      try { return await ask(); } catch (error) {
-        // Solo le letture si ripetono, una volta e solo se l'app dice che ha senso.
-        if (!error.retryable || tool === "import_games") throw error;
-        await wait(error.retryAfterMs ?? 1500);
-        return await ask();
+      for (let left = 3; ; left--) {
+        try { return await ask(); } catch (error) {
+          // Appena aperta l'app, LolloChess può essere ancora in avvio: la chiamata non è partita, si può ripetere.
+          const starting = error.code === "server_not_connected" && tool !== "analyze_position";
+          // Per il resto si ripetono solo le letture, una volta e solo se l'app dice che ha senso.
+          const again = error.retryable && tool !== "import_games" && left === 3;
+          if (!left || !(starting || again)) throw error;
+          await wait(starting ? this.startWait : error.retryAfterMs ?? 1500);
+        }
       }
     } catch (error) {
       if (error.code === "cancelled" && signal?.aborted) throw new DOMException("", "AbortError");
@@ -59,7 +64,8 @@ export class Library {
       };
       const said = error.result?.structuredContent?.error ?? error.result?.content?.[0]?.text;
       const detail = [error.code, error.message].filter(Boolean).join(": ").slice(0, 300);
-      throw Object.assign(new Error(said ?? texts[error.code] ?? `LolloChess non ha risposto a ${tool} (${detail}).`), { code: error.code });
+      const known = texts[error.code] && `${texts[error.code]} (${detail})`;
+      throw Object.assign(new Error(said ?? known ?? `LolloChess non ha risposto a ${tool} (${detail}).`), { code: error.code });
     }
   }
 

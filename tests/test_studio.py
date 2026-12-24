@@ -147,8 +147,17 @@ async def test_a_refused_game_shows_the_real_reason(seeded, studio):
     studio.refusals = [{"code": "blocked_by_policy", "message": "tool not offered"}]
     await import_as(studio, "anna")
     await expect(studio.locator("#status")).to_contain_text("blocked_by_policy: tool not offered")
-    studio.refusals = [{"code": "server_unavailable", "retryable": True, "retryAfterMs": 10}]
+    studio.refusals = [
+        {"code": "server_not_connected", "message": "starting"},
+        {"code": "server_not_connected", "message": "starting"},
+    ]
     await studio.click("#refresh")
+    await expect(studio.locator("#game option")).to_have_count(2, timeout=20_000)
+    await studio.click("#options")
+    await studio.click("#wipe")
+    await studio.click("#wipe")
+    studio.refusals = [{"code": "server_unavailable", "retryable": True, "retryAfterMs": 10}]
+    await import_as(studio, "anna")
     await expect(studio.locator("#game option")).to_have_count(2)
     assert studio.problems == []
 
