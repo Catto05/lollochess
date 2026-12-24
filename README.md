@@ -46,6 +46,51 @@ Per la scacchiera grande con commenti e chat nella stessa schermata, segui [Crea
 
 Sulla scacchiera puoi scorrere le mosse anche con le frecce della tastiera, saltare da un errore all'altro, provare alternative e premere **Spiegamelo**.
 
+## Usarlo con altri modelli
+
+LolloChess è un server [MCP](https://modelcontextprotocol.io) locale: funziona con qualsiasi programma che sappia avviarne uno (*stdio*), quindi anche con GPT, Gemini o un modello che gira sul tuo computer. Il file `.mcpb` serve solo a Claude Desktop. Per gli altri si usa il codice.
+
+1. Installa [uv](https://docs.astral.sh/uv/getting-started/installation/).
+2. Scarica questo repository (**Code > Download ZIP**, oppure `git clone`) in una cartella che non sposterai.
+3. Apri un terminale in quella cartella ed esegui `uv sync --frozen`. Scarica le dipendenze, così il primo avvio non supera il tempo massimo del programma.
+4. Aggiungi il server al programma che usi, sostituendo il percorso con il tuo.
+
+**LM Studio, Cursor, Gemini CLI** e gli altri che usano il formato `mcpServers`. In LM Studio il file si apre da **Program > Install > Edit mcp.json**, in Gemini CLI è `~/.gemini/settings.json`:
+
+```json
+{
+  "mcpServers": {
+    "lollochess": {
+      "command": "uv",
+      "args": ["run", "--frozen", "--directory", "C:/percorso/lollochess", "src/server.py"]
+    }
+  }
+}
+```
+
+**App ChatGPT per computer, Codex CLI e la sua estensione per editor** condividono `~/.codex/config.toml`:
+
+```toml
+[mcp_servers.lollochess]
+command = "uv"
+args = ["run", "--frozen", "--directory", "C:/percorso/lollochess", "src/server.py"]
+startup_timeout_sec = 60
+```
+
+**VS Code**: segui la [guida ai server MCP](https://code.visualstudio.com/docs/copilot/reference/mcp-configuration) con lo stesso comando e gli stessi argomenti.
+
+Poi riavvia il programma e chiedi, per esempio: «Importa le mie ultime 50 partite da Chess.com, sono `il-tuo-username`».
+
+Che cosa cambia rispetto a Claude:
+
+- **Scacchiera in chat**: compare solo nei programmi che supportano [MCP Apps](https://modelcontextprotocol.io/extensions/client-matrix). Negli altri ricevi le stesse analisi come testo, e puzzle e partite si giocano scrivendo le mosse.
+- **Pagina di studio**: è un artefatto di Claude, quindi altrove non c'è.
+- **Siti web**: ChatGPT o Gemini aperti nel browser non possono avviare un server sul tuo computer.
+- **Modello**: deve saper usare gli strumenti (*tool calling*). I modelli locali piccoli possono sbagliare strumento o ignorare le regole. Se il tuo suggerisce mosse di testa sua, scrivigli: «Usa solo mosse e valutazioni restituite da LolloChess».
+- **Privacy**: le analisi richieste in chat arrivano al fornitore del modello che scegli. Con un modello locale restano sul tuo computer.
+
+Le partite importate sono in comune con Claude Desktop, se usi entrambi sullo stesso computer. Il server è stato provato con un client MCP generico, non con ognuno di questi programmi: se una configurazione non funziona, apri una segnalazione.
+
 ## Se qualcosa non va
 
 | Problema | Che cosa fare |

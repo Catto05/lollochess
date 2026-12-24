@@ -16,6 +16,7 @@ Due persone che usano **lo stesso account del computer** condividono la cartella
 - **Chess.com o Lichess**: lo username cercato e, se lo hai compilato, il contatto. Le partite su quei siti sono già pubbliche per chi conosce lo username.
 - **GitHub e Hugging Face**: il download di Stockfish e dei pesi di Maia-3.
 - **Claude**: ciò che i tool restituiscono entra nella conversazione, quindi partite, nomi dei giocatori e valutazioni. Nella pagina di studio, quando fai una domanda, Claude riceve i nomi dei giocatori, la posizione, le mosse di prova, le varianti di Stockfish e gli ultimi messaggi. Per il resto valgono le [condizioni di Anthropic](https://www.anthropic.com/legal/privacy).
+- **Un altro modello**, se usi LolloChess [fuori da Claude](../README.md#usarlo-con-altri-modelli): riceve le stesse informazioni e valgono le condizioni del suo fornitore. Un modello locale non le manda a nessuno.
 - **Google Fonts**: la pagina di studio carica da lì il carattere del testo.
 
 ## Cancellare tutto
