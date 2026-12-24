@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>LolloChess studio</title>
+<meta name="claude:search" content="A chess study board in Italian. A person replays their analysed games, tries moves, goes back and forth, and reads engine comments that update with every move, with arrows and animated variations on the board. A chat where Claude puts the engine's analysis into words sits with the board. Also known as an analysis board or chess coach.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="lib/chessground.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>LolloChess</h1>
+  <label class="sr" for="game">Partita</label>
+  <select id="game"><option>Carico le partite…</option></select>
+  <button id="refresh" type="button" title="Scarica da Chess.com le partite nuove e le analizza">Importa nuove</button>
+  <button id="options" type="button">Opzioni</button>
+</header>
+<main>
+  <section id="play" aria-label="Scacchiera">
+    <p class="player" id="top"></p>
+    <div id="boardrow">
+      <div id="gauge" aria-hidden="true"><i></i><b></b></div>
+      <div id="wrap"><div id="board" class="cg-wrap"></div><div id="promo" hidden></div></div>
+    </div>
+    <p class="player" id="bottom"></p>
+    <nav aria-label="Mosse">
+      <button id="first" type="button" aria-label="Inizio">⏮</button>
+      <button id="back" type="button" aria-label="Mossa indietro">◀</button>
+      <button id="next" type="button" aria-label="Mossa avanti">▶</button>
+      <button id="last" type="button" aria-label="Fine">⏭</button>
+      <button id="flip" type="button" aria-label="Gira la scacchiera">⇅</button>
+      <button id="error" type="button">Prossimo errore</button>
+    </nav>
+    <svg id="graph" role="img" aria-label="Andamento della partita: tocca per andare a una mossa"></svg>
+  </section>
+  <section id="talk" aria-label="Commenti">
+    <div id="scroll">
+      <section id="welcome" hidden>
+        <h2>Importa le tue partite</h2>
+        <p>Qui non c'è ancora nessuna partita. Scrivi il tuo username: LolloChess scarica le tue partite e le analizza su questo computer.</p>
+        <p>Intanto puoi muovere i pezzi: Stockfish commenta ogni mossa.</p>
+        <button id="begin" type="button">Inizia</button>
+      </section>
+      <article id="engine">
+        <div id="path"></div>
+        <h2 id="verdict">Preparo il motore…</h2>
+        <div id="facts" aria-live="polite"></div>
+        <div id="acts"></div>
+        <h3>Come può continuare</h3>
+        <div id="lines"></div>
+        <p id="source"></p>
+        <label class="check"><input type="checkbox" id="hints" checked> Mostra le frecce del motore</label>
+      </article>
+      <div id="chat"></div>
+    </div>
+    <div id="ask">
+      <div id="presets">
+        <button type="button" data-q="Spiegami questa mossa: che idea ha e che cosa cambia?">Spiegami la mossa</button>
+        <button type="button" data-q="Che piano si vede nelle varianti di Stockfish?">Che piano ho?</button>
+        <button type="button" data-q="Come potevo accorgermene durante la partita?">Come accorgermene?</button>
+      </div>
+      <div id="row">
+        <label class="sr" for="question">Domanda sull'analisi</label>
+        <textarea id="question" rows="1" placeholder="Fatti spiegare l'analisi di Stockfish"></textarea>
+        <button id="send" type="button">Chiedi</button>
+      </div>
+      <p id="status" role="status"></p>
+    </div>
+  </section>
+</main>
+<dialog id="box" aria-labelledby="boxtitle">
+  <h2 id="boxtitle">Le tue partite</h2>
+  <div class="fields">
+    <label for="platform">Sito</label>
+    <select id="platform"><option value="chesscom">Chess.com</option><option value="lichess">Lichess</option></select>
+    <label for="username">Username</label>
+    <input id="username" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="30">
+    <label for="count">Partite recenti</label>
+    <select id="count"><option>20</option><option selected>50</option><option>100</option><option>200</option></select>
+  </div>
+  <button id="save" type="button">Importa</button>
+  <p id="boxerror" role="alert"></p>
+  <h3>Oppure incolla una partita</h3>
+  <label class="sr" for="pgn">PGN o FEN</label>
+  <textarea id="pgn" rows="5" placeholder="1. e4 e5 2. Nf3 Nc6 …"></textarea>
+  <button id="pgnok" type="button">Apri</button>
+  <h3>Dati in questa pagina</h3>
+  <p>Partite, prove e chat restano solo in questo browser: chi apre il link della pagina non le vede.</p>
+  <button id="wipe" type="button">Cancella tutto da questa pagina</button>
+  <button id="close" type="button">Chiudi</button>
+</dialog>
+<script type="module" src="app.js"></script>
+</body>
+</html>

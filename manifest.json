@@ -1,0 +1,46 @@
+{
+  "manifest_version": "0.4",
+  "name": "lollochess",
+  "display_name": "LolloChess",
+  "version": "0.5.0",
+  "description": "Importa le tue partite da Chess.com o Lichess, le analizza con Stockfish sul tuo computer e le mostra su una scacchiera in chat.",
+  "author": { "name": "Catto05", "url": "https://github.com/Catto05" },
+  "repository": { "type": "git", "url": "https://github.com/Catto05/lollochess" },
+  "license": "GPL-3.0-or-later",
+  "server": {
+    "type": "uv",
+    "entry_point": "src/server.py",
+    "mcp_config": {
+      "command": "uv",
+      "args": ["run", "--frozen", "--directory", "${__dirname}", "src/server.py"],
+      "env": { "LOLLOCHESS_CONTACT": "${user_config.contact}" }
+    }
+  },
+  "user_config": {
+    "contact": {
+      "type": "string",
+      "title": "Contatto (facoltativo)",
+      "description": "Email o sito inviato a Chess.com e Lichess insieme alle richieste. Chess.com lo consiglia; puoi lasciarlo vuoto.",
+      "required": false,
+      "default": ""
+    }
+  },
+  "tools": [
+    { "name": "import_games", "description": "Scarica e analizza in background le partite recenti" },
+    { "name": "get_import_status", "description": "Dice a che punto è l'import" },
+    { "name": "list_games", "description": "Elenca le partite importate" },
+    { "name": "get_game_moves", "description": "Dà alla pagina di studio le mosse di una partita" },
+    { "name": "review_game", "description": "Mostra una partita con i suoi momenti critici" },
+    { "name": "get_player_report", "description": "Riassume le debolezze ricorrenti, con partite di esempio" },
+    { "name": "get_puzzles", "description": "Propone puzzle nati dai tuoi errori" },
+    { "name": "answer_puzzle", "description": "Verifica una risposta scritta in chat" },
+    { "name": "start_game", "description": "Inizia una partita contro Maia-3 al tuo livello" },
+    { "name": "play_move", "description": "Gioca una mossa scritta in chat" },
+    { "name": "get_game_state", "description": "Legge la partita in corso, comprese le mosse sulla scacchiera" },
+    { "name": "analyze_position", "description": "Valuta una posizione con Stockfish" }
+  ],
+  "compatibility": {
+    "platforms": ["win32", "darwin"],
+    "runtimes": { "python": ">=3.11" }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "name": "lollochess-ui",
+  "private": true,
+  "version": "0.0.1",
+  "type": "module",
+  "license": "GPL-3.0-or-later",
+  "scripts": {
+    "check": "tsc --noEmit",
+    "build": "tsc --noEmit && vite build",
+    "build:test-host": "vite build --config vite.host.config.js"
+  },
+  "dependencies": {
+    "@lichess-org/chessground": "^10.5.0",
+    "@modelcontextprotocol/ext-apps": "^2.2.0"
+  },
+  "devDependencies": {
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vite-plugin-singlefile": "^2.3.4"
+  }
+}

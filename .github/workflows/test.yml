@@ -1,0 +1,42 @@
+name: Test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - name: Interfaccia
+        working-directory: ui
+        run: |
+          npm ci
+          npx tsc --noEmit
+          npm run build
+          npm run build:test-host
+      - name: La scacchiera nel repository è quella compilata dai sorgenti
+        run: git diff --exit-code src/lollochess/board.html
+      - name: Stockfish
+        run: |
+          curl -sfL -o stockfish.tar.gz https://github.com/official-stockfish/Stockfish/releases/download/sf_19/stockfish-linux-x86-64-universal.tar.gz
+          echo "9defc0d4e55d49c65a6d042f3e571a39fcea499ade6dbe741b53b8c65e03611f  stockfish.tar.gz" | sha256sum -c
+          mkdir "$RUNNER_TEMP/sf" && tar xzf stockfish.tar.gz -C "$RUNNER_TEMP/sf" && rm stockfish.tar.gz
+          echo "LOLLOCHESS_STOCKFISH=$RUNNER_TEMP/sf/stockfish/stockfish-linux-x86-64-universal" >> "$GITHUB_ENV"
+      - name: Test
+        run: |
+          uv sync --frozen --group dev
+          uv run --frozen --group dev playwright install --with-deps chromium
+          uv run --frozen --group dev pytest -n 3

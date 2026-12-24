@@ -1,0 +1,59 @@
+/* Il tema lo decide l'host con data-theme. Niente light-dark(): la compilazione lo lega al tema del sistema. */
+:root {
+  color-scheme: light;
+  --text: var(--color-text-primary, #22211f);
+  --muted: var(--color-text-secondary, #67645e);
+  --line: var(--color-border-primary, #cfcbc2);
+  --surface: var(--color-background-primary, #ffffff);
+  --error: #a3301f;
+  --mistake: #9a5200;
+  --inaccuracy: #75600a;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --text: var(--color-text-primary, #efede8);
+  --muted: var(--color-text-secondary, #b0aca4);
+  --line: var(--color-border-primary, #55524c);
+  --surface: var(--color-background-primary, #2b2a27);
+  --error: #ff9d8a;
+  --mistake: #f5b06a;
+  --inaccuracy: #e3cf6b;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: transparent; color: var(--text); font: 15px/1.45 var(--font-sans, system-ui, sans-serif); }
+main { display: flex; flex-wrap: wrap; gap: 8px 16px; padding: 8px; }
+#title { flex: 1 0 100%; margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+.stage { display: flex; gap: 6px; flex: 1 1 280px; max-width: 440px; align-self: flex-start; }
+.frame { position: relative; flex: 1; min-width: 0; }
+#board { width: 100%; aspect-ratio: 1; }
+/* La barra mostra la probabilità di vittoria del Bianco, dal basso se il Bianco è in basso. */
+#bar { flex: 0 0 12px; display: flex; flex-direction: column-reverse; border: 1px solid var(--line); border-radius: 3px; overflow: hidden; background: #3b3936; }
+#bar.flipped { flex-direction: column; }
+#bar-white { background: #f4f1ea; height: 50%; transition: height 0.2s; }
+.side { flex: 1 1 240px; min-width: 0; }
+.side p { margin: 0 0 8px; }
+#eval, #detail strong { font-weight: 600; }
+#detail { margin-bottom: 8px; }
+#moves { list-style: none; display: flex; flex-wrap: wrap; gap: 2px; margin: 0 0 12px; padding: 0; max-height: 9em; overflow-y: auto; }
+#moves button { border: 0; background: none; padding: 1px 5px; }
+#moves button[aria-current="true"] { background: var(--line); }
+#moves .inaccuracy { color: var(--inaccuracy); }
+#moves .mistake { color: var(--mistake); }
+#moves .blunder { color: var(--error); }
+label { color: var(--muted); }
+#message { min-height: 1.45em; color: var(--muted); }
+#message.error { color: var(--error); }
+.row { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 12px; }
+input, button { font: inherit; color: inherit; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 6px 10px; }
+input { flex: 1 1 110px; min-width: 0; }
+button { cursor: pointer; }
+button:disabled, input:disabled { opacity: 0.5; cursor: default; }
+button:focus-visible, input:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+#promotion { position: absolute; inset: 0; z-index: 300; display: flex; flex-wrap: wrap; align-content: center; justify-content: center; gap: 8px; background: rgb(0 0 0 / 0.5); }
+/* Coordinate dentro la scacchiera: con i valori predefiniti di chessground escono dal bordo. */
+.cg-wrap coords.files { left: 0; bottom: 0; height: 14px; text-align: right; }
+.cg-wrap coords.files coord { flex: 1 1 0; padding-right: 3px; }
+.cg-wrap coords.ranks { left: 3px; top: 0; }
+.cg-wrap coords.ranks coord { flex: 1 1 0; transform: none; }
+.cg-wrap coords coord { color: #4a3626 !important; }

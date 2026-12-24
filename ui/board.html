@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>LolloChess</title>
+  </head>
+  <body>
+    <main>
+      <p id="title" aria-live="polite">Collegamento a Claude…</p>
+      <div class="stage">
+        <div id="bar" role="img" aria-label="Valutazione"><div id="bar-white"></div></div>
+        <div class="frame">
+          <div id="board" aria-label="Scacchiera"></div>
+          <div id="promotion" role="dialog" aria-label="Scegli la promozione" hidden></div>
+        </div>
+      </div>
+      <section class="side">
+        <p id="eval"></p>
+        <div id="detail" aria-live="polite"></div>
+        <div id="navigation" class="row" hidden>
+          <button id="first" type="button" aria-label="Inizio partita">⏮</button>
+          <button id="previous" type="button" aria-label="Mossa precedente">◀</button>
+          <button id="next" type="button" aria-label="Mossa successiva">▶</button>
+          <button id="last" type="button" aria-label="Fine partita">⏭</button>
+          <button id="next-moment" type="button">Prossimo errore</button>
+        </div>
+        <div id="puzzle-actions" class="row" hidden>
+          <button id="retry" type="button" hidden>Riprova</button>
+          <button id="reveal" type="button">Mostra la soluzione</button>
+          <button id="next-puzzle" type="button">Prossimo puzzle</button>
+        </div>
+        <div id="live-actions" class="row" hidden>
+          <button id="resign" type="button">Abbandona</button>
+        </div>
+        <ol id="moves" aria-label="Mosse della partita" hidden></ol>
+        <label id="move-label" for="move-input">Prova una mossa</label>
+        <div class="row">
+          <input id="move-input" autocomplete="off" spellcheck="false" placeholder="Nf3 oppure g1f3" disabled />
+          <button id="move-submit" type="button" disabled>Prova</button>
+        </div>
+        <div class="row">
+          <button id="back" type="button" hidden>Annulla le prove</button>
+          <button id="tell" type="button" disabled>Spiegamelo</button>
+          <button id="flip" type="button">Gira</button>
+        </div>
+        <p id="message" role="status"></p>
+      </section>
+    </main>
+    <script type="module" src="./src/main.ts"></script>
+  </body>
+</html>

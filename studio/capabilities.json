@@ -1,0 +1,11 @@
+{
+  "mcp": {
+    "servers": [
+      {
+        "server": "host:LolloChess",
+        "tools": ["import_games", "get_import_status", "list_games", "get_game_moves", "analyze_position"]
+      }
+    ]
+  },
+  "sample": {}
+}

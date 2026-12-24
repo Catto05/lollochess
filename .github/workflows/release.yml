@@ -1,0 +1,33 @@
+name: Rilascio
+
+# Un tag come v0.5.0 crea una bozza di rilascio con l'estensione e la pagina di studio.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - name: Il tag corrisponde alla versione
+        run: test "$GITHUB_REF_NAME" = "v$(node -p "require('./manifest.json').version")"
+      - name: Pacchetti
+        run: |
+          mkdir dist
+          npx -y @anthropic-ai/mcpb@2.1.2 pack . "dist/lollochess-${GITHUB_REF_NAME#v}.mcpb"
+          zip -qr "dist/lollochess-studio-${GITHUB_REF_NAME#v}.zip" studio
+          cd dist && sha256sum * > SHA256SUMS.txt
+      - name: Bozza di rilascio
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" dist/* --draft --title "LolloChess ${GITHUB_REF_NAME#v}" --notes "Vedi CHANGELOG.md."
