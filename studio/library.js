@@ -37,7 +37,7 @@ export class Library {
 
   async call(tool, input = {}, signal) {
     const mcp = await this.mcp;
-    if (!mcp) throw Object.assign(new Error("Per importare apri questa pagina nell'app Claude del computer dove c'è LolloChess."), { code: "no_host" });
+    if (!mcp) throw Object.assign(new Error("Per importare serve una copia tua di questa pagina: scegli Duplica dal menu del titolo, poi apri la copia nell'app Claude del computer dove c'è LolloChess."), { code: "no_host" });
     try {
       const result = await mcp.callTool(HOST, tool, input, { cache: false, signal });
       return result.structuredContent ?? result.payload;

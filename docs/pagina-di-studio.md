@@ -1,13 +1,15 @@
 # Creare la pagina di studio
 
-La pagina di studio è un artefatto di Claude. **Ognuno crea la propria copia**: Claude permette a una pagina di usare un'estensione locale solo al proprietario della pagina, quindi con il link di un altro non potresti importare le tue partite.
+La pagina di studio è un artefatto di Claude. **Ognuno usa la propria copia**: Claude permette a una pagina di usare un'estensione locale solo al proprietario della pagina, quindi con il link di un altro la scacchiera funziona ma non puoi importare le tue partite.
+
+La copia si fa con **Duplica**, nel menu del titolo della pagina: è privata e non contiene partite. Se chi ti ha parlato di LolloChess ti ha dato il link della pagina vuota, aprilo, duplicala e passa al punto 4 qui sotto. Altrimenti puoi crearla dai file.
 
 ## Che cosa serve
 
 - LolloChess installato in Claude Desktop (vedi [README](../README.md)).
 - Un piano Claude a pagamento: gli artefatti creati da Claude Code [richiedono Pro o superiore](https://code.claude.com/docs/en/artifacts#availability).
 
-## Creazione
+## Creazione dai file
 
 1. Scarica `lollochess-studio-….zip` dalla pagina **Releases** ed estrailo. In alternativa usa la cartella `studio` di questo repository.
 2. In Claude Desktop apri una sessione **Code** in quella cartella.
