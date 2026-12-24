@@ -9,7 +9,7 @@ La pagina di studio è un artefatto di Claude, senza partite dentro. **Ognuno us
 
 ## Con il link della pagina vuota
 
-1. Apri il link in Claude Desktop e scegli **Duplica** dal menu del titolo. La copia è privata: la vedi solo tu.
+1. Apri la [pagina di studio vuota](https://claude.ai/artifact/GoSNB94MzRkm7Eo7AMKy8E) in Claude Desktop e scegli **Duplica** dal menu del titolo. La copia è privata: la vedi solo tu.
 2. Nella copia, apri il menu del titolo e scegli **Installa come app** (se non c'è, guarda sotto **Dettagli**).
 3. Apri l'app dal menu Start, nella cartella **Claude Apps**. Lascia aperto anche Claude.
 4. Premi **Inizia**, scegli il sito e scrivi il tuo username.
@@ -54,4 +54,4 @@ Se apri la pagina nel browser o nella finestra normale di Claude, scacchiera e m
 
 ## Aggiornamento
 
-Scarica la nuova versione e chiedi a Claude di aggiornare **lo stesso** artefatto, indicandone il link. Le partite salvate nel browser restano.
+La tua copia non si aggiorna da sola. Duplica di nuovo la pagina vuota e reimporta le partite: LolloChess le ha già analizzate, quindi è veloce. Se l'hai creata dai file, scarica la nuova versione e chiedi a Claude di aggiornare **lo stesso** artefatto, indicandone il link.

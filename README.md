@@ -33,7 +33,7 @@ Il primo avvio scarica le dipendenze Python. Il primo import scarica Stockfish 1
 
 Il campo facoltativo "Contatto" viene inviato a Chess.com e Lichess insieme alle richieste, come consiglia Chess.com. Puoi lasciarlo vuoto.
 
-Per la scacchiera grande con commenti e chat nella stessa schermata, segui [Creare la pagina di studio](docs/pagina-di-studio.md).
+Per la scacchiera grande con commenti e chat nella stessa schermata, apri la [pagina di studio vuota](https://claude.ai/artifact/GoSNB94MzRkm7Eo7AMKy8E) in Claude Desktop, scegli **Duplica** dal menu del titolo e poi, nella tua copia, **Installa come app**. I passaggi completi sono in [Creare la pagina di studio](docs/pagina-di-studio.md).
 
 ## Che cosa chiedere
 
