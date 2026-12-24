@@ -16,6 +16,7 @@ BRIDGE = """
 window.claude = { use: async (name) => {
   if (name === "mcp") return { callTool: async (server, tool, input) => {
     const answer = await window.bridge(server, tool, input);
+    if (answer.refused) throw answer.refused;
     if (answer.error) throw { code: "tool_error", result: { content: [{ text: answer.error }] } };
     return { structuredContent: answer.data };
   } };
@@ -46,12 +47,14 @@ async def studio(server, site):
     async with Client(server) as client, async_playwright() as p:
         browser = await p.chromium.launch(executable_path=os.environ.get("CHROMIUM_PATH"))
         page = await browser.new_page(viewport={"width": 1200, "height": 800})
-        page.calls, page.problems = [], []
+        page.calls, page.problems, page.refusals = [], [], []
         page.on("pageerror", lambda e: page.problems.append(str(e)))
 
         async def bridge(name, tool, arguments):
             assert name == "host:LolloChess"
             page.calls.append((tool, arguments))
+            if tool == "get_game_moves" and page.refusals:
+                return {"refused": page.refusals.pop(0)}
             if tool == "import_games":  # il vero import userebbe la rete
                 tool, arguments = "get_import_status", {}
             result = await client.call_tool(tool, arguments)
@@ -138,6 +141,16 @@ async def test_games_survive_a_reload_and_can_be_wiped(seeded, studio):
     assert await studio.evaluate("Object.keys(localStorage).filter((k) => k.startsWith('lollochess')).length") <= 1
     await studio.reload()
     await expect(studio.locator("#game option")).to_have_text(["Scacchiera libera"])
+
+
+async def test_a_refused_game_shows_the_real_reason(seeded, studio):
+    studio.refusals = [{"code": "blocked_by_policy", "message": "tool not offered"}]
+    await import_as(studio, "anna")
+    await expect(studio.locator("#status")).to_contain_text("blocked_by_policy: tool not offered")
+    studio.refusals = [{"code": "server_unavailable", "retryable": True, "retryAfterMs": 10}]
+    await studio.click("#refresh")
+    await expect(studio.locator("#game option")).to_have_count(2)
+    assert studio.problems == []
 
 
 async def test_wrong_username_is_refused(studio):

@@ -38,9 +38,17 @@ export class Library {
   async call(tool, input = {}, signal) {
     const mcp = await this.mcp;
     if (!mcp) throw Object.assign(new Error("Per importare serve una copia tua di questa pagina: scegli Duplica dal menu del titolo, poi apri la copia nell'app Claude del computer dove c'è LolloChess."), { code: "no_host" });
-    try {
+    const ask = async () => {
       const result = await mcp.callTool(HOST, tool, input, { cache: false, signal });
       return result.structuredContent ?? result.payload;
+    };
+    try {
+      try { return await ask(); } catch (error) {
+        // Solo le letture si ripetono, una volta e solo se l'app dice che ha senso.
+        if (!error.retryable || tool === "import_games") throw error;
+        await wait(error.retryAfterMs ?? 1500);
+        return await ask();
+      }
     } catch (error) {
       if (error.code === "cancelled" && signal?.aborted) throw new DOMException("", "AbortError");
       const texts = {
@@ -50,7 +58,8 @@ export class Library {
         not_granted: "La pagina non ha il permesso di usare LolloChess: ricaricala e accetta la richiesta.",
       };
       const said = error.result?.structuredContent?.error ?? error.result?.content?.[0]?.text;
-      throw Object.assign(new Error(said ?? texts[error.code] ?? "LolloChess non ha risposto: riprova tra poco."), { code: error.code });
+      const detail = [error.code, error.message].filter(Boolean).join(": ").slice(0, 300);
+      throw Object.assign(new Error(said ?? texts[error.code] ?? `LolloChess non ha risposto a ${tool} (${detail}).`), { code: error.code });
     }
   }
 
@@ -78,17 +87,17 @@ export class Library {
     }
     const missing = listed.filter((g) => g.analyzed && !this.get(g.game_id));
     const added = [];
+    let failure;
     for (const [i, game] of missing.entries()) {
       if (importNew) say(`Carico le partite: ${i + 1} di ${missing.length}`);
       let full;
-      try { full = await this.call("get_game_moves", { game_id: game.game_id }); } catch (error) {
-        if (["tool_error", "server_not_connected"].includes(error.code)) throw error;
-        throw new Error("Per aprire le partite serve LolloChess 0.5.0 o successivo: aggiorna l'estensione.");
-      }
+      try { full = await this.call("get_game_moves", { game_id: game.game_id }); } catch (error) { failure = error; break; }
       if (this.key !== key) return []; // nel frattempo è cambiato username
       added.push({ ...full, order: Date.now() + missing.length - i });
     }
+    // Le partite già arrivate restano anche se una non si carica: la volta dopo si riparte da lì.
     if (added.length) this.add(...added);
+    if (failure) throw Object.assign(new Error(`Partite caricate: ${added.length} di ${missing.length}. ${failure.message}`), { added });
     return added;
   }
 

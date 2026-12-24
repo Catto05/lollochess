@@ -545,7 +545,10 @@ async function sync(importNew) {
     if (added.length) { drawGames(); if (importNew) openGame(added[0]); }
     if (importNew) say(added.length ? `${added.length === 1 ? "Aggiunta 1 partita nuova" : `Aggiunte ${added.length} partite nuove`}.` : "Nessuna partita nuova: sei già aggiornato.");
     else if (added.length) say(added.length === 1 ? "Trovata 1 partita nuova in LolloChess." : `Trovate ${added.length} partite nuove in LolloChess.`);
-  } catch (error) { if (importNew) say(error.message); }
+  } catch (error) {
+    if (error.added?.length) { drawGames(); if (importNew) openGame(error.added[0]); }
+    if (importNew) say(error.message);
+  }
   $("refresh").disabled = false;
 }
 
