@@ -44,5 +44,5 @@ Dopo una modifica in `ui` ricompila e includi `board.html`. Per aggiungere un av
 ## Rilascio
 
 1. Aggiorna la versione in `manifest.json`, `pyproject.toml`, `src/lollochess/sources.py` e `ui/src/main.ts`, poi `CHANGELOG.md`.
-2. Crea un tag come `v0.5.0`: GitHub prepara una bozza di rilascio con estensione, pagina di studio e impronte.
-3. Controlla la bozza e pubblicala.
+2. In **Actions > Rilascio** premi **Run workflow**: GitHub prepara una bozza con estensione, pagina di studio e impronte.
+3. Controlla la bozza in **Releases** e pubblicala: il tag nasce in quel momento.

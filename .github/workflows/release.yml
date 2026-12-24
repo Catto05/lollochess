@@ -1,9 +1,9 @@
 name: Rilascio
 
-# Un tag come v0.5.0 crea una bozza di rilascio con l'estensione e la pagina di studio.
+# Si avvia a mano (Actions > Rilascio > Run workflow). Crea una bozza con l'estensione e la pagina di studio;
+# il tag nasce quando la bozza viene pubblicata.
 on:
-  push:
-    tags: ["v*"]
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -19,15 +19,15 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
-      - name: Il tag corrisponde alla versione
-        run: test "$GITHUB_REF_NAME" = "v$(node -p "require('./manifest.json').version")"
+      - name: Versione
+        run: echo "VERSION=$(node -p "require('./manifest.json').version")" >> "$GITHUB_ENV"
       - name: Pacchetti
         run: |
           mkdir dist
-          npx -y @anthropic-ai/mcpb@2.1.2 pack . "dist/lollochess-${GITHUB_REF_NAME#v}.mcpb"
-          zip -qr "dist/lollochess-studio-${GITHUB_REF_NAME#v}.zip" studio
+          npx -y @anthropic-ai/mcpb@2.1.2 pack . "dist/lollochess-$VERSION.mcpb"
+          zip -qr "dist/lollochess-studio-$VERSION.zip" studio
           cd dist && sha256sum * > SHA256SUMS.txt
       - name: Bozza di rilascio
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" dist/* --draft --title "LolloChess ${GITHUB_REF_NAME#v}" --notes "Vedi CHANGELOG.md."
+        run: gh release create "v$VERSION" dist/* --draft --target "$GITHUB_SHA" --title "LolloChess $VERSION" --notes "Vedi CHANGELOG.md."
